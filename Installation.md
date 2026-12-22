@@ -2,9 +2,60 @@
 
 [Wiki home](Home) · [Run RNA-seq](RNA-seq-Usage) · [Command reference](Command-Reference)
 
+## Install with Bioconda
+
+The [Bioconda package](https://anaconda.org/bioconda/ereuna) includes a compiled Ereuna executable. Conda installs OpenJDK 17, Trimmomatic 0.40, Bowtie2, Subread (including featureCounts), and a font for plots. You can use it without Git, Rust, or Cargo.
+
+| Operating system | Available builds for Ereuna 0.1.0 |
+| --- | --- |
+| Linux | x86-64 (`linux-64`) and ARM64 (`linux-aarch64`) |
+| macOS 11 or later | Intel (`osx-64`) and Apple silicon (`osx-arm64`) |
+| Windows | Use the Linux package inside WSL 2. Install Conda inside your Linux distribution and run the commands there. |
+
+### Create an environment
+
+With [Conda installed](https://docs.conda.io/projects/conda/en/stable/user-guide/install/index.html), run the following commands from any directory.
+
+```bash
+conda create -n ereuna --override-channels --strict-channel-priority \
+  -c conda-forge -c bioconda ereuna
+conda activate ereuna
+ereuna --version
+ereuna rnaseq --help
+```
+
+The command uses [Bioconda's recommended channel order](https://bioconda.github.io/#with-conda) without changing your global Conda settings. In a new terminal, run `conda activate ereuna` before using the program.
+
+With an existing GFF3, continue to the [RNA-seq guide](RNA-seq-Usage#with-an-existing-gff3-annotation). If you omit `--gff`, [install Prokka separately](#optional-prokka-setup). For TruSeq3 paired-end libraries, Ereuna can find the adapter FASTA in the active environment. For other kits, [supply a matching FASTA](RNA-seq-Usage#adapter-fasta).
+
+### Install a specific version
+
+To reproduce the first Bioconda release, use this command instead of the unversioned `conda create` above.
+
+```bash
+conda create -n ereuna --override-channels --strict-channel-priority \
+  -c conda-forge -c bioconda ereuna=0.1.0
+conda activate ereuna
+ereuna --version
+```
+
+The expected output is `ereuna 0.1.0`. To record the installed version, build, and channel, run `conda list '^ereuna$' --show-channel-urls`.
+
+### Use an existing environment
+
+Activate the target environment first. Review the proposed dependency changes before accepting them.
+
+```bash
+conda install --override-channels --strict-channel-priority \
+  -c conda-forge -c bioconda ereuna
+ereuna --version
+```
+
+If the dependencies conflict, [create a separate environment](#create-an-environment). If the shell finds an older copy, run `command -v ereuna` and check that it points to `$CONDA_PREFIX/bin/ereuna`.
+
 ## Requirements
 
-Use a Linux or macOS shell and download builds of the dependencies for your architecture. On Windows, run the workflow inside a Linux distribution under WSL 2. Commands and paths below use Bash syntax. The workflow was verified on Linux x86-64.
+The following requirements apply when [building from a checkout](#build-from-a-checkout) or [installing with Cargo](#install-with-cargo-from-github). Bioconda users can skip to [verification](#verify-the-installation). Commands below use Bash syntax.
 
 | Requirement | What to install |
 | --- | --- |
@@ -81,4 +132,6 @@ If a command cannot be found, add the corresponding installation's executable di
 
 ## Optional Prokka setup
 
-Make the `prokka` executable and its dependencies available on `PATH`, and run `prokka --version` to check the setup. If it is installed in a separate environment, add that environment's executable directory to `PATH`. Ereuna gives the directory containing the Prokka executable priority for the annotation subprocess. Supply `--gff` when you already have an annotation for the reference assembly.
+The Ereuna package leaves Prokka optional. Supply `--gff` when you already have an annotation for the reference assembly.
+
+For automatic annotation, follow the [Prokka installation guide](https://github.com/tseemann/prokka#installation). If you installed Prokka in a separate environment, activate the Ereuna environment first, then append the Prokka environment's `bin` directory to `PATH`. Run `prokka --version` to check the setup. Ereuna gives that directory priority while running Prokka.

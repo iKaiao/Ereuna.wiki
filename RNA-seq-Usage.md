@@ -74,7 +74,9 @@ The two conditions in the contrast must each have at least two libraries. Use in
 
 ### Adapter FASTA
 
-Obtain the paired-end adapter FASTA for your library from the sequencing provider or Trimmomatic installation, and pass the path with `--adapter`. The examples below use `reference/adapters.fa`.
+If you [installed Ereuna with Bioconda](Installation#install-with-bioconda) and your kit uses `TruSeq3-PE.fa`, activate the environment and omit `--adapter`. Ereuna finds this file in the Trimmomatic installation. In that case, you can leave out `reference/adapters.fa` from the example layout and remove the entire `--adapter` line from the commands below.
+
+For other kits or installations outside Conda, obtain the matching paired-end adapter FASTA from your sequencing provider or Trimmomatic installation. The examples below use `--adapter reference/adapters.fa`.
 
 Trimmomatic runs with Phred+33 input, `ILLUMINACLIP:adapter.fa:2:30:10`, `LEADING:3`, `TRAILING:3`, `SLIDINGWINDOW:4:15`, and `MINLEN:36`. Ereuna saves both paired and unpaired files. Only the surviving pairs enter Bowtie2 alignment.
 
@@ -200,7 +202,7 @@ Ereuna starts the native Bowtie2 executables directly and aligns paired reads wi
 
 | Symptom | What to check |
 | --- | --- |
-| `ereuna: command not found` | [Put the Ereuna executable on `PATH`](Installation#verify-the-installation). |
+| `ereuna: command not found` | For the Bioconda example, run `conda activate ereuna` in the current shell. Then [verify the installation](Installation#verify-the-installation). |
 | Missing tools or `java` errors | Check [the runtime environment](Installation#verify-the-installation). Check `logs/<sample>.trimmomatic.log` for Trimmomatic errors. |
 | `TruSeq3-PE.fa was not found` | Supply the adapter FASTA for your library kit with `--adapter`. |
 | Manifest or missing FASTQ error | Check tabs, the exact header, case-sensitive condition labels, and paths relative to the directory where you ran Ereuna. |

@@ -23,7 +23,7 @@ ereuna rnaseq [OPTIONS] --genome PATH --samples PATH --out DIR \
 | Parameter | Default | How it is used |
 | --- | --- | --- |
 | `--gff PATH` | Run Prokka | Provide a matching GFF3 to use an existing annotation. With the option omitted, Ereuna finds Prokka on `PATH`. |
-| `--adapter PATH` | Auto-detect `TruSeq3-PE.fa` | Passes an explicit adapter FASTA to Trimmomatic. With the option omitted, Ereuna searches for `TruSeq3-PE.fa` in the active software environment's `share/` directory. Supply a file explicitly for the installation methods described on this Wiki. |
+| `--adapter PATH` | Auto-detect `TruSeq3-PE.fa` | With [Bioconda](Installation#install-with-bioconda), Ereuna looks under `$CONDA_PREFIX/share/` for the TruSeq3 paired-end adapter file. Supply the [matching adapter FASTA](RNA-seq-Usage#adapter-fasta) for other kits or when running outside Conda. |
 | `--threads N` | `8` | A positive integer for Trimmomatic, Bowtie2 alignment, and differential expression. Ereuna currently uses eight threads for featureCounts and optional Prokka. |
 | `--feature TYPE` | `CDS` | The feature type in column 3 of the GFF3, passed to featureCounts as `-t`. |
 | `--attribute KEY` | `locus_tag` | The attribute in column 9 of the GFF3 used to group records and name the resulting count rows, passed as `-g`. |
